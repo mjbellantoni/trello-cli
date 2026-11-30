@@ -243,10 +243,10 @@ trello attach get #123 file.pdf -o ./downloads/
 trello attach remove #123 file.pdf
 ```
 
-Removing an attachment deletes it from Trello permanently. When a card holds
-more than one attachment with the same name, `remove` refuses to guess and
-lists the matching IDs — pass one of those instead of the name. `attach list`
-shows each attachment's ID.
+`get` and `remove` take an attachment's name or the ID that `attach list`
+shows. Removing an attachment deletes it from Trello permanently. When a card
+holds more than one attachment with the same name, `get` and `remove` refuse to
+guess and list the matching IDs — pass one of those instead of the name.
 
 ### Comments
 
