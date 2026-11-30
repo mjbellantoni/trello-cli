@@ -30,18 +30,18 @@ class TrelloCli::Cli::Attach < Thor
     exit 1
   end
 
-  desc "get REF FILENAME", "Download an attachment"
+  desc "get REF NAME_OR_ID", "Download an attachment"
   option :output, type: :string, aliases: "-o", desc: "Output path (defaults to current directory)"
-  def get(ref, filename)
+  def get(ref, identifier)
     config = TrelloCli::Api::Config.load
     client = TrelloCli::Api::Client.new(config)
 
     card_ref = TrelloCli::Api::CardRef.parse(ref)
     card_id = card_ref.to_api_id(client, config)
 
-    attachment = TrelloCli::Api::Attachment.find_by_name(client, card_id, filename)
+    attachment = TrelloCli::Api::Attachment.find_by_reference(client, card_id, identifier)
 
-    output_name = attachment["fileName"] || filename
+    output_name = attachment["fileName"] || attachment["name"]
     output_path = options[:output] || File.join(Dir.pwd, output_name)
 
     say "Downloading #{output_name}..."
