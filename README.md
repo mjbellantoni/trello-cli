@@ -70,7 +70,8 @@ commands:
 trello card new "Ship the export fix" -l "By Aug 30" --after #456
 trello card move #123 "By Aug 30" --after https://trello.com/c/abc123
 trello bug new "Export times out" --after #456 \
-  --steps "Open Reports" --expected "A CSV downloads" --actual "It 504s"
+  --steps "Open Reports" --expected "A CSV downloads" --actual "It 504s" \
+  --realized-harm "Four exports in November, 20 minutes lost each time"
 ```
 
 The CLI reads the target list, puts the card halfway between the named card
@@ -137,7 +138,8 @@ over the word cap.
 trello bug new "Export times out on large ranges" \
   --steps "Open Reports" "Pick a 90-day range" "Click Export" \
   --expected "A CSV downloads" \
-  --actual "The spinner hangs and returns a 504"
+  --actual "The spinner hangs and returns a 504" \
+  --realized-harm "Four exports in November, 20 minutes lost each time"
 
 trello feature new "Let reviewers filter the queue by assignee" \
   --what "A filter control on the review queue" \
@@ -160,7 +162,7 @@ trello chore new "Drop the unused legacy_sessions table" \
   --done-when "The table is gone" --done-when "No code references it"
 ```
 
-Word caps are 200 words for a bug and 150 for a feature or chore, counted across
+Word caps are 275 words for a bug and 150 for a feature or chore, counted across
 the whole assembled description including headings. Over the cap, the card is
 either more than one card — split it — or the detail belongs in an attachment.
 

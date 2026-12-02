@@ -4,10 +4,11 @@ require "spec_helper"
 
 RSpec.describe TrelloCli::KindValidator do
   def valid_bug(overrides = {})
-    { steps: ["Open Reports"], expected: "CSV downloads.", actual: "Spinner hangs." }.merge(overrides)
+    { steps: ["Open Reports"], expected: "CSV downloads.", actual: "Spinner hangs.",
+      realized_harm: "Twice in October, half a day each." }.merge(overrides)
   end
 
-  def call_bug(values: valid_bug, title: "Export times out", cap: 200)
+  def call_bug(values: valid_bug, title: "Export times out", cap: 275)
     described_class.call(kind: :bug, title: title, values: values, cap: cap)
   end
 
@@ -42,6 +43,12 @@ RSpec.describe TrelloCli::KindValidator do
 
     it "rejects an array field whose entries are all blank" do
       expect(call_bug(values: valid_bug(steps: ["", "  "]))).not_to be_ok
+    end
+
+    it "names --realized-harm when a bug omits it" do
+      result = call_bug(values: valid_bug(realized_harm: nil))
+      expect(result).not_to be_ok
+      expect(result.errors.first).to include("--realized-harm")
     end
 
     it "does not require notes" do

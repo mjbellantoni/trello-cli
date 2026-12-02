@@ -11,14 +11,15 @@ RSpec.describe TrelloCli::Kinds do
     expect { described_class.fetch(:epic) }.to raise_error(TrelloCli::Error, /epic/)
   end
 
-  it "orders bug fields steps, expected, actual, notes" do
+  it "orders bug fields steps, expected, actual, realized_harm, notes" do
     flags = described_class.fetch(:bug)[:fields].map { |f| f[:flag] }
-    expect(flags).to eq(%i[steps expected actual notes])
+    expect(flags).to eq(%i[steps expected actual realized_harm notes])
   end
 
   it "uses the existing board headings for a bug" do
     headings = described_class.fetch(:bug)[:fields].map { |f| f[:heading] }
-    expect(headings).to eq(["Steps to Recreate", "Expected Behavior", "Actual Behavior", "Notes"])
+    expect(headings).to eq(["Steps to Recreate", "Expected Behavior", "Actual Behavior",
+                            "Realized harm", "Notes"])
   end
 
   it "uses the existing board headings for a feature" do

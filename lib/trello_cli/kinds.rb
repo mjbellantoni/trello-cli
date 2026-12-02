@@ -16,6 +16,8 @@ module TrelloCli
             desc: "What should have happened" },
           { flag: :actual, heading: "Actual Behavior", required: true, format: :text,
             desc: "What actually happened" },
+          { flag: :realized_harm, heading: "Realized harm", required: true, format: :text,
+            desc: "How many times it happened, what each one cost, over what period" },
           { flag: :notes, heading: "Notes", required: false, format: :text,
             desc: "Links and evidence only" }
         ]

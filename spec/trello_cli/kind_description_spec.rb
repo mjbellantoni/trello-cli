@@ -42,6 +42,12 @@ RSpec.describe TrelloCli::KindDescription do
       expect(text).to include("## Actual Behavior\nIt hangs.")
     end
 
+    it "puts a bug's realized harm between the actual behavior and the notes" do
+      text = described_class.build(:bug, steps: ["Open"], expected: "CSV.", actual: "Hangs.",
+                                         realized_harm: "Twice in October.", notes: "https://example.com/x")
+      expect(text).to include("## Actual Behavior\nHangs.\n\n## Realized harm\nTwice in October.\n\n## Notes")
+    end
+
     it "renders done-when as plain lines with no markers" do
       text = described_class.build(:feature, what: "Filter", why: "Speed",
                                              done_when: ["Given a queue", "When I filter", "Then it narrows"])

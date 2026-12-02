@@ -188,7 +188,7 @@ RSpec.describe TrelloCli::CommandCatalog do
       expect(cmd["args"].map { |a| a["name"] }).to eq(["TITLE"])
 
       required = cmd["options"].select { |o| o["required"] }.map { |o| o["name"] }
-      expect(required).to contain_exactly("--steps", "--expected", "--actual")
+      expect(required).to contain_exactly("--steps", "--expected", "--actual", "--realized-harm")
     end
 
     it "advertises done-when on feature and chore" do

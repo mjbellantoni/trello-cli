@@ -9,7 +9,7 @@ class TrelloCli::Api::Config
     File.join(Dir.home, ".trello.yml")
   ].freeze
 
-  DEFAULT_WORD_CAPS = { bug: 200, feature: 150, chore: 150 }.freeze
+  DEFAULT_WORD_CAPS = { bug: 275, feature: 150, chore: 150 }.freeze
 
   def self.load
     path = CONFIG_FILES.find { |p| File.exist?(p) }

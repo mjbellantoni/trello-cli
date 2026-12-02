@@ -150,8 +150,8 @@ RSpec.describe TrelloCli::Api::Config do
   end
 
   describe "#word_cap_for" do
-    it "defaults to 200 for a bug" do
-      expect(described_class.new.word_cap_for(:bug)).to eq(200)
+    it "defaults to 275 for a bug" do
+      expect(described_class.new.word_cap_for(:bug)).to eq(275)
     end
 
     it "defaults to 150 for a feature" do
@@ -185,7 +185,7 @@ RSpec.describe TrelloCli::Api::Config do
 
     it "falls back to the default for a whitespace-only override" do
       ENV["TRELLO_BUG_WORD_CAP"] = "   "
-      expect(described_class.new.word_cap_for(:bug)).to eq(200)
+      expect(described_class.new.word_cap_for(:bug)).to eq(275)
     ensure
       ENV.delete("TRELLO_BUG_WORD_CAP")
     end

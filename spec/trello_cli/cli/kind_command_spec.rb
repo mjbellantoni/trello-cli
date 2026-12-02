@@ -53,7 +53,8 @@ RSpec.describe TrelloCli::Cli::KindCommand do
     ["bug", "new", "Export times out",
      "--steps", "Open Reports", "Click Export",
      "--expected", "CSV downloads.",
-     "--actual", "Spinner hangs."]
+     "--actual", "Spinner hangs.",
+     "--realized-harm", "Twice in October, half a day each."]
   end
 
   describe "a valid bug" do
@@ -228,7 +229,8 @@ RSpec.describe TrelloCli::Cli::KindCommand do
            "--steps", "Open Reports",
            "--steps", "Click Export",
            "--expected", "CSV downloads.",
-           "--actual", "Spinner hangs."])
+           "--actual", "Spinner hangs.",
+           "--realized-harm", "Twice in October, half a day each."])
 
       expect(
         a_request(:post, "https://api.trello.com/1/cards").with(query: auth) { |req|
@@ -307,7 +309,8 @@ RSpec.describe TrelloCli::Cli::KindCommand do
     # A card the validator refuses must cost nothing, anchor lookup included.
     it "does not look up the anchor when the card fails validation" do
       argv = ["bug", "new", "Bug: export times out", "--steps", "Open Reports",
-              "--expected", "CSV downloads.", "--actual", "Spinner hangs."]
+              "--expected", "CSV downloads.", "--actual", "Spinner hangs.",
+              "--realized-harm", "Twice in October."]
 
       expect(run(argv + ["--after", "#10"])).to eq(1)
 
