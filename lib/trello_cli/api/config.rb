@@ -9,6 +9,8 @@ class TrelloCli::Api::Config
     File.join(Dir.home, ".trello.yml")
   ].freeze
 
+  DEFAULT_API_ROOT = "https://api.trello.com/1"
+
   DEFAULT_WORD_CAPS = { bug: 200, feature: 150, chore: 150 }.freeze
 
   def self.load
@@ -28,6 +30,13 @@ class TrelloCli::Api::Config
 
   def api_key
     ENV["TRELLO_API_KEY"]
+  end
+
+  def api_root
+    override = ENV["TRELLO_API_ROOT_URL"]
+    return DEFAULT_API_ROOT if override.nil? || override.empty?
+
+    override
   end
 
   def board_id

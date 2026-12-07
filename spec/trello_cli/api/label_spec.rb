@@ -4,7 +4,8 @@ require "spec_helper"
 
 RSpec.describe TrelloCli::Api::Label do
   let(:config) do
-    instance_double(TrelloCli::Api::Config, api_key: "test_key", token: "test_token", board_id: "test_board")
+    instance_double(TrelloCli::Api::Config, api_key: "test_key", token: "test_token", board_id: "test_board",
+                                                    api_root: "https://api.trello.com/1")
   end
   let(:client) { TrelloCli::Api::Client.new(config) }
   let(:auth) { { key: "test_key", token: "test_token" } }

@@ -6,8 +6,6 @@ require "uri"
 require "securerandom"
 
 class TrelloCli::Api::Client
-  BASE_URL = "https://api.trello.com/1"
-
   def initialize(config)
     @config = config
   end
@@ -63,11 +61,11 @@ class TrelloCli::Api::Client
   end
 
   def download_file(path)
-    uri = URI("#{BASE_URL}#{path}")
+    uri = URI("#{config.api_root}#{path}")
     request = Net::HTTP::Get.new(uri)
     request["Authorization"] = %(OAuth oauth_consumer_key="#{config.api_key}", oauth_token="#{config.token}")
 
-    response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) do |http|
+    response = start(uri) do |http|
       http.request(request)
     end
 
@@ -78,7 +76,7 @@ class TrelloCli::Api::Client
       redirect_uri = URI(response["Location"])
       redirect_req = Net::HTTP::Get.new(redirect_uri)
       redirect_req["Authorization"] = request["Authorization"]
-      redirect_response = Net::HTTP.start(redirect_uri.hostname, redirect_uri.port, use_ssl: true) do |http|
+      redirect_response = start(redirect_uri) do |http|
         http.request(redirect_req)
       end
       raise TrelloCli::Error, "Download failed (#{redirect_response.code}): #{redirect_response.body}" unless (200..299).cover?(redirect_response.code.to_i)
@@ -98,18 +96,22 @@ class TrelloCli::Api::Client
   attr_reader :config
 
   def build_uri(path, extra_params = {})
-    uri = URI("#{BASE_URL}#{path}")
+    uri = URI("#{config.api_root}#{path}")
     params = { key: config.api_key, token: config.token }.merge(extra_params)
     uri.query = URI.encode_www_form(params)
     uri
   end
 
   def execute(uri, request)
-    response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) do |http|
+    response = start(uri) do |http|
       http.request(request)
     end
 
     handle_response(response)
+  end
+
+  def start(uri, &)
+    Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == "https", &)
   end
 
   def handle_response(response)

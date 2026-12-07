@@ -9,7 +9,8 @@ RSpec.describe TrelloCli::Api::Placement do
       api_key: "test_key",
       token: "test_token",
       board_id: "test_board",
-      default_list: "Inbox"
+      default_list: "Inbox",
+      api_root: "https://api.trello.com/1"
     )
   end
   let(:client) { TrelloCli::Api::Client.new(config) }
