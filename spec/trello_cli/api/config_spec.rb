@@ -149,6 +149,26 @@ RSpec.describe TrelloCli::Api::Config do
     end
   end
 
+  describe "#api_root" do
+    it "defaults to the live Trello API" do
+      expect(described_class.new.api_root).to eq("https://api.trello.com/1")
+    end
+
+    it "reads an override from the environment" do
+      ENV["TRELLO_API_ROOT_URL"] = "http://localhost:4010/1"
+      expect(described_class.new.api_root).to eq("http://localhost:4010/1")
+    ensure
+      ENV.delete("TRELLO_API_ROOT_URL")
+    end
+
+    it "falls back to the default for an empty override" do
+      ENV["TRELLO_API_ROOT_URL"] = ""
+      expect(described_class.new.api_root).to eq("https://api.trello.com/1")
+    ensure
+      ENV.delete("TRELLO_API_ROOT_URL")
+    end
+  end
+
   describe "#word_cap_for" do
     it "defaults to 275 for a bug" do
       expect(described_class.new.word_cap_for(:bug)).to eq(275)

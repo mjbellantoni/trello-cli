@@ -37,6 +37,14 @@ TRELLO_API_KEY: "your_api_key"
 TRELLO_TOKEN: "your_token"
 ```
 
+`TRELLO_API_ROOT_URL` points the client at another server, such as a local
+fake of the Trello API. It defaults to `https://api.trello.com/1`. An `http://`
+root sends every request over plain HTTP.
+
+```bash
+export TRELLO_API_ROOT_URL="http://localhost:4010/1"
+```
+
 ## Usage
 
 ### Cards

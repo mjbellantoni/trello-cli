@@ -8,10 +8,46 @@ RSpec.describe TrelloCli::Api::Client do
       TrelloCli::Api::Config,
       api_key: "test_key",
       token: "test_token",
-      board_id: "test_board"
+      board_id: "test_board",
+      api_root: "https://api.trello.com/1"
     )
   end
   let(:client) { described_class.new(config) }
+
+  context "when the API root is a plain-HTTP address" do
+    let(:config) do
+      instance_double(
+        TrelloCli::Api::Config,
+        api_key: "test_key",
+        token: "test_token",
+        api_root: "http://localhost:4010/1"
+      )
+    end
+
+    it "sends a request there over plain HTTP" do
+      stub_request(:get, "http://localhost:4010/1/boards/test_board")
+        .with(query: { key: "test_key", token: "test_token" })
+        .to_return(status: 200, body: { "id" => "test_board" }.to_json)
+
+      expect(client.get("/boards/test_board")).to eq({ "id" => "test_board" })
+    end
+
+    it "downloads a file there over plain HTTP" do
+      stub_request(:get, "http://localhost:4010/1/cards/c1/attachments/a1/download/notes.md")
+        .to_return(status: 200, body: "# Notes")
+
+      expect(client.download_file("/cards/c1/attachments/a1/download/notes.md")).to eq("# Notes")
+    end
+
+    it "follows a download redirect to a plain-HTTP address" do
+      stub_request(:get, "http://localhost:4010/1/cards/c1/attachments/a1/download/notes.md")
+        .to_return(status: 302, headers: { "Location" => "http://localhost:4010/files/notes.md" })
+      stub_request(:get, "http://localhost:4010/files/notes.md")
+        .to_return(status: 200, body: "# Notes")
+
+      expect(client.download_file("/cards/c1/attachments/a1/download/notes.md")).to eq("# Notes")
+    end
+  end
 
   describe "#get" do
     let(:response_body) { { "id" => "123", "name" => "Test" }.to_json }

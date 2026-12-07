@@ -8,7 +8,8 @@ RSpec.describe TrelloCli::Api::Card do
       TrelloCli::Api::Config,
       api_key: "test_key",
       token: "test_token",
-      board_id: "test_board"
+      board_id: "test_board",
+      api_root: "https://api.trello.com/1"
     )
   end
   let(:client) { TrelloCli::Api::Client.new(config) }
